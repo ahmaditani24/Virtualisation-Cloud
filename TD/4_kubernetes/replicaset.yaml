@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: kuard-rs
+  labels:
+    app: frontend
+    soft: nginx
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: frontend
+      soft: nginx
+  template:
+    metadata:
+      labels:
+        app: frontend
+        soft: nginx
+    spec:
+      containers:
+        - name: kuard
+          image: europe-west1-docker.pkg.dev/polytech-dijon/polytech-dijon/kuard:blue
+          ports:
+            - containerPort: 8080
+              name: http
+              protocol: TCP

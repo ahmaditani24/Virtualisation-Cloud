@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: frontend
+  labels:
+    app: mon-frontend
+spec:
+  containers:
+    - name: frontend
+      image: europe-west1-docker.pkg.dev/polytech-dijon/polytech-dijon/frontend-2026:ahmad_itani
+      ports:
+        - containerPort: 80
+          name: http
+          protocol: TCP

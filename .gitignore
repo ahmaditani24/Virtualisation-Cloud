@@ -22,3 +22,5 @@ Thumbs.db
 .vscode/
 .idea/
 **/student.json
+student.json
+kubeconfig*
