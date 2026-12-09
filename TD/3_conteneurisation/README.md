@@ -116,4 +116,29 @@ Remarque : avec Docker Desktop, l'interface `docker0` n'est pas visible dans Ubu
 
 ## Partie 3 : Sauvegardons ce joli frontend (Artifact Registry)
 
-À compléter.
+Le but est de mettre l'image du frontend sur le registre du cours (Artifact Registry de Google).
+
+### Connexion au registre
+
+```bash
+gcloud auth activate-service-account student@polytech-dijon.iam.gserviceaccount.com --key-file="./student.json"
+gcloud config set project polytech-dijon
+gcloud auth configure-docker europe-west1-docker.pkg.dev
+```
+
+- La 2e commande affiche un warning (le compte étudiant n'a pas accès aux infos du projet), on répond `Y` et ça marche quand même.
+- La 3e commande dit à Docker d'utiliser gcloud pour se connecter au registre.
+- `student.json` est une clé secrète : il est dans le `.gitignore` et n'est jamais commité.
+
+### Tag et push
+
+Le nom de l'image doit suivre le format `<region>-docker.pkg.dev/<projet>/<registre>/<image>:<tag>` :
+
+```bash
+docker tag mon-frontend:latest europe-west1-docker.pkg.dev/polytech-dijon/polytech-dijon/frontend-2026:ahmad_itani
+docker push europe-west1-docker.pkg.dev/polytech-dijon/polytech-dijon/frontend-2026:ahmad_itani
+```
+
+Le push se termine par `ahmad_itani: digest: sha256:...`. Plusieurs couches affichent "Layer already exists" : ce sont les couches de nginx, déjà présentes sur le registre, donc seules mes couches à moi sont envoyées.
+
+Cette image est ensuite utilisée au TD4 pour lancer le frontend sur le cluster Kubernetes.
