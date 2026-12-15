@@ -24,3 +24,6 @@ Thumbs.db
 **/student.json
 student.json
 kubeconfig*
+
+# Python
+__pycache__/
