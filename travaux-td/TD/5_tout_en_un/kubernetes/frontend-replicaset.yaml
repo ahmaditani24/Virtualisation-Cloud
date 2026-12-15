@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: compteur-frontend
+  labels:
+    app: compteur-frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: compteur-frontend
+  template:
+    metadata:
+      labels:
+        app: compteur-frontend
+    spec:
+      containers:
+        - name: frontend
+          image: europe-west1-docker.pkg.dev/polytech-dijon/polytech-dijon/compteur-front:itani
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: "4m"
+              memory: "32Mi"
