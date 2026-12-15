@@ -1,0 +1,25 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: compteur-httproute
+spec:
+  parentRefs:
+  - name: default-gateway
+    namespace: gateway
+  hostnames:
+  - "compteur-itani.polytech-dijon.dev"
+  rules:
+  - matches:
+    - path:
+        type: PathPrefix
+        value: /api
+    backendRefs:
+    - name: compteur-backend
+      port: 5000
+  - matches:
+    - path:
+        type: PathPrefix
+        value: /
+    backendRefs:
+    - name: compteur-frontend
+      port: 80
