@@ -27,3 +27,5 @@ kubeconfig*
 
 # Python
 __pycache__/
+
+.venv/
