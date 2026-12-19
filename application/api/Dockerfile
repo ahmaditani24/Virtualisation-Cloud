@@ -1,5 +1,5 @@
 FROM alpine:latest
-RUN apk add py3-flask py3-flask-cors
+RUN apk add py3-flask py3-flask-cors py3-pika
 WORKDIR /app
 COPY server.py .
 EXPOSE 5000
