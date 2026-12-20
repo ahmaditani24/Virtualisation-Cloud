@@ -1,5 +1,5 @@
-FROM alpine:latest
-RUN apk add py3-flask py3-flask-cors py3-pika
+FROM python:3.12-alpine
+RUN pip install flask flask-cors pika==1.3.2 pymongo
 WORKDIR /app
 COPY server.py .
 EXPOSE 5000
