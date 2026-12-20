@@ -2,7 +2,7 @@ import json
 import os
 
 import pika
-import pymongo                                  # ← ajoutée
+import pymongo
 from flask import Flask, jsonify, request
 from flask_cors import CORS
 
@@ -10,10 +10,10 @@ app = Flask(__name__)
 CORS(app)
 
 RABBITMQ_HOST = os.environ["RABBITMQ_HOST"]
-MONGO_URL = os.environ["MONGO_URL"]             # ← ajoutée
+MONGO_URL = os.environ["MONGO_URL"]
 
-client = pymongo.MongoClient(MONGO_URL)         # ← ajoutée
-db = client["emiot"]                            # ← ajoutée
+client = pymongo.MongoClient(MONGO_URL)
+db = client["emiot"]
 
 mesures = {"temperature": [], "humidity": [], "air_quality": []}
 
@@ -32,13 +32,13 @@ def ajouter():
     type_mesure = evenement["type"]
     if type_mesure not in mesures:
         return jsonify({"erreur": "type inconnu"}), 400
-    envoyer(evenement)                          # (la ligne mesures[...].append a été supprimée au-dessus)
+    envoyer(evenement)
     return jsonify({"message": "ok"}), 202
 
 
 @app.route("/api/measurements", methods=["GET"])
 def lire():
-    resultat = {}                               # ← remplace return jsonify(mesures)
+    resultat = {}
     for type_mesure in mesures:
         liste = list(db[type_mesure].find().sort("timestamp", -1).limit(50))
         for mesure in liste:
