@@ -123,4 +123,22 @@ docker run -d --rm --name air-quality --network emiot-network -e RABBITMQ_HOST=r
 docker run --rm --network emiot-network -e API_URL=http://api:5000 emiot-simulator
 ```
 
-Envoi vers Google Artifact Registry : à compléter.
+Envoi vers Google Artifact Registry : 
+
+```
+gcloud auth activate-service-account student@polytech-dijon.iam.gserviceaccount.com --key-file="./student.json"
+gcloud config set project polytech-dijon
+gcloud auth configure-docker europe-west1-docker.pkg.dev
+
+REGISTRE=europe-west1-docker.pkg.dev/polytech-dijon/polytech-dijon
+docker tag emiot-api $REGISTRE/emiot-api:itani
+docker push $REGISTRE/emiot-api:itani
+```
+
+Même chose pour `emiot-triage`, `emiot-temperature`, `emiot-humidity`, `emiot-air-quality`, `emiot-simulator` et `emiot-frontend`.
+
+Vérification :
+
+```
+gcloud artifacts docker images list $REGISTRE --include-tags
+```
