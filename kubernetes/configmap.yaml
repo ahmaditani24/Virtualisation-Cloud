@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: emiot-config
+data:
+  RABBITMQ_HOST: "rabbitmq"
+  API_URL: "http://api:5000"
+  TEMPERATURE_SEUIL_MIN: "10"
+  TEMPERATURE_SEUIL_MAX: "30"
+  HUMIDITY_SEUIL_MIN: "30"
+  HUMIDITY_SEUIL_MAX: "70"
+  AIR_QUALITY_SEUIL_MIN: "0"
+  AIR_QUALITY_SEUIL_MAX: "100"
