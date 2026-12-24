@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: humidity
+  labels:
+    app: humidity
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: humidity
+  template:
+    metadata:
+      labels:
+        app: humidity
+    spec:
+      containers:
+        - name: humidity
+          image: europe-west1-docker.pkg.dev/polytech-dijon/polytech-dijon/emiot-humidity:itani
+          env:
+            - name: RABBITMQ_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: emiot-config
+                  key: RABBITMQ_HOST
+            - name: MONGO_URL
+              valueFrom:
+                secretKeyRef:
+                  name: emiot-secret
+                  key: MONGO_URL
+            - name: SEUIL_MIN
+              valueFrom:
+                configMapKeyRef:
+                  name: emiot-config
+                  key: HUMIDITY_SEUIL_MIN
+            - name: SEUIL_MAX
+              valueFrom:
+                configMapKeyRef:
+                  name: emiot-config
+                  key: HUMIDITY_SEUIL_MAX
+          resources:
+            requests:
+              cpu: "4m"
+              memory: "32Mi"

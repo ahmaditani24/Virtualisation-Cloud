@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: triage
+  labels:
+    app: triage
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: triage
+  template:
+    metadata:
+      labels:
+        app: triage
+    spec:
+      containers:
+        - name: triage
+          image: europe-west1-docker.pkg.dev/polytech-dijon/polytech-dijon/emiot-triage:itani
+          env:
+            - name: RABBITMQ_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: emiot-config
+                  key: RABBITMQ_HOST
+          resources:
+            requests:
+              cpu: "4m"
+              memory: "32Mi"

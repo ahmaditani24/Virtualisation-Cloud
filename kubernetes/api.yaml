@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+  labels:
+    app: api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: api
+  template:
+    metadata:
+      labels:
+        app: api
+    spec:
+      containers:
+        - name: api
+          image: europe-west1-docker.pkg.dev/polytech-dijon/polytech-dijon/emiot-api:itani
+          ports:
+            - containerPort: 5000
+          env:
+            - name: RABBITMQ_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: emiot-config
+                  key: RABBITMQ_HOST
+            - name: MONGO_URL
+              valueFrom:
+                secretKeyRef:
+                  name: emiot-secret
+                  key: MONGO_URL
+          resources:
+            requests:
+              cpu: "4m"
+              memory: "32Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: api
+spec:
+  selector:
+    app: api
+  ports:
+    - port: 5000
+      targetPort: 5000
